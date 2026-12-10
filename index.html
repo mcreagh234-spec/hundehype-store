@@ -204,7 +204,7 @@ h1{font-size:2.5rem;line-height:1.05;font-weight:900;margin:10px 0 16px}
   <!-- bundles -->
   <div class="sec-h">Mehr kaufen &amp; sparen 🎁</div>
 
-  <div class="tier" data-base="4299">
+  <div class="tier" data-base="4299" data-bundle="1">
     <div class="tier-top">
       <span class="rdo"></span>
       <div class="tier-mid"><span class="q">1 Set <span class="ship-pill">GRATIS VERSAND</span></span><small>1 Hunde-Tassen-Set</small></div>
@@ -212,7 +212,7 @@ h1{font-size:2.5rem;line-height:1.05;font-weight:900;margin:10px 0 16px}
     </div>
   </div>
 
-  <div class="tier pop on" data-base="8170">
+  <div class="tier pop on" data-base="8170" data-bundle="2">
     <span class="pop-tag">Am beliebtesten</span>
     <div class="tier-top">
       <span class="rdo"></span>
@@ -220,13 +220,13 @@ h1{font-size:2.5rem;line-height:1.05;font-weight:900;margin:10px 0 16px}
       <div class="tier-pr"><span class="p">81,70 €</span><span class="c">171,96 €</span></div>
     </div>
     <div class="addons">
-      <div class="addon" data-price="295"><span class="box"></span><span class="ic">📦</span><span class="nm">Versandschutz hinzufügen</span><span class="pr">2,95 €</span></div>
-      <div class="addon" data-price="295"><span class="box"></span><span class="ic">🛡️</span><span class="nm">30-Tage-Garantie hinzufügen</span><span class="pr">2,95 €</span></div>
-      <div class="addon" data-price="995"><span class="box"></span><span class="ic">🎁</span><span class="nm">Überraschungsgeschenk hinzufügen</span><span class="pr">9,95 €</span></div>
+      <div class="addon" data-price="295" data-addon="ship_protect"><span class="box"></span><span class="ic">📦</span><span class="nm">Versandschutz hinzufügen</span><span class="pr">2,95 €</span></div>
+      <div class="addon" data-price="295" data-addon="warranty"><span class="box"></span><span class="ic">🛡️</span><span class="nm">30-Tage-Garantie hinzufügen</span><span class="pr">2,95 €</span></div>
+      <div class="addon" data-price="995" data-addon="mystery"><span class="box"></span><span class="ic">🎁</span><span class="nm">Überraschungsgeschenk hinzufügen</span><span class="pr">9,95 €</span></div>
     </div>
   </div>
 
-  <div class="tier" data-base="11610">
+  <div class="tier" data-base="11610" data-bundle="3">
     <div class="tier-top">
       <span class="rdo"></span>
       <div class="tier-mid"><span class="q">3 Sets <span class="ship-pill">GRATIS VERSAND</span></span><small>Spare 141,84 €</small></div>
@@ -332,8 +332,12 @@ tiers.forEach(tr => tr.addEventListener('click', e => {
 document.querySelectorAll('.addon').forEach(a => a.addEventListener('click', e => { e.stopPropagation(); a.classList.toggle('on'); total(); }));
 
 // cart count
-let n = 1;
-addBtn.addEventListener('click', () => { n++; document.getElementById('cartCount').textContent = n; });
+addBtn.addEventListener('click', () => {
+  const sel = document.querySelector('.tier.on');
+  const addons = [...sel.querySelectorAll('.addon.on')].map(a => a.dataset.addon).filter(Boolean);
+  try { localStorage.setItem('hh_cart', JSON.stringify({ bundle: sel.dataset.bundle, addons })); } catch(e) {}
+  location.href = 'checkout.html';
+});
 
 // faq accordions
 document.querySelectorAll('.faq .q').forEach(q => q.addEventListener('click', () => {

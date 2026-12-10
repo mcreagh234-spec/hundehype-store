@@ -1,0 +1,22 @@
+{
+  "store": {
+    "currency": "EUR",
+    "support_email": "support@hundehype.store",
+    "shipping_label": "Gratis Versand",
+    "shipping_eta": "5–9 Werktage nach Versand"
+  },
+  "product": {
+    "title": "HundeHype™ Hunde-Tassen-Set",
+    "image": "images/logo.png"
+  },
+  "bundles": {
+    "1": { "qty": 1, "label": "1 Tassen-Set", "price_cents": 4299, "compare_cents": 8598 },
+    "2": { "qty": 2, "label": "2 Tassen-Sets", "price_cents": 8170, "compare_cents": 17196 },
+    "3": { "qty": 3, "label": "3 Tassen-Sets", "price_cents": 11610, "compare_cents": 25794 }
+  },
+  "addons": {
+    "ship_protect": { "label": "Versandschutz", "price_cents": 295 },
+    "warranty": { "label": "30-Tage-Garantie", "price_cents": 295 },
+    "mystery": { "label": "Überraschungsgeschenk", "price_cents": 995 }
+  }
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kasse — HundeHype</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://web.squarecdn.com" crossorigin>
+<link rel="preconnect" href="https://pci-connect.squareup.com" crossorigin>
+<link rel="preconnect" href="https://connect.squareup.com" crossorigin>
+<link rel="preload" as="script" href="https://web.squarecdn.com/v1/square.js" crossorigin>
+<link rel="stylesheet" href="assets/checkout.css?v=1">
+<script src="assets/checkout.js?v=1" defer></script>
+<style>.co-head .brand img{border-radius:50%}.co-cards .pp{height:28px;min-width:40px;border:1px solid var(--line);border-radius:6px;background:#fff;display:inline-grid;place-items:center;font-size:.58rem;font-weight:800;padding:0 6px;color:#333}</style>
+</head>
+<body class="co-body">
+<header class="co-head">
+  <a href="index.html" class="co-back" aria-label="Zurück zum Shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></a>
+  <a href="index.html" class="brand"><img src="images/logo.png" alt="HundeHype"></a>
+</header>
+
+<button class="co-sum-toggle" type="button" aria-expanded="false"><span>Bestellübersicht anzeigen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></span><b class="co-total-sm"></b></button>
+
+<div class="co-wrap">
+  <main class="co-main">
+    <form id="co-form" novalidate>
+      <h2>Kontakt</h2>
+      <div class="f"><input id="email" name="email" type="email" autocomplete="email" placeholder=" " required><label for="email">E-Mail</label></div>
+
+      <h2>Lieferung</h2>
+      <div class="f"><select id="country" name="country" autocomplete="country" required><option value="DE" selected>Deutschland</option><option value="AT">Österreich</option><option value="CH">Schweiz</option><option value="NL">Niederlande</option><option value="BE">Belgien</option><option value="FR">Frankreich</option><option value="US">United States</option><option value="GB">United Kingdom</option></select><label for="country">Land/Region</label></div>
+      <div class="row2">
+        <div class="f"><input id="firstName" name="firstName" autocomplete="given-name" placeholder=" " required><label for="firstName">Vorname</label></div>
+        <div class="f"><input id="lastName" name="lastName" autocomplete="family-name" placeholder=" " required><label for="lastName">Nachname</label></div>
+      </div>
+      <div class="f"><input id="line1" name="line1" autocomplete="address-line1" placeholder=" " required><label for="line1">Adresse</label></div>
+      <div class="f"><input id="line2" name="line2" autocomplete="address-line2" placeholder=" "><label for="line2">Wohnung, etc. (optional)</label></div>
+      <div class="row3">
+        <div class="f"><input id="city" name="city" autocomplete="address-level2" placeholder=" " required><label for="city">Stadt</label></div>
+        <div class="f" id="state-wrap"></div>
+        <div class="f"><input id="zip" name="zip" autocomplete="postal-code" placeholder=" " required><label for="zip">PLZ</label></div>
+      </div>
+      <div class="f"><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder=" "><label for="phone">Telefon (für Lieferupdates, optional)</label></div>
+
+      <h2>Versandart</h2>
+      <div class="co-ships" role="radiogroup" aria-label="Versandart"></div>
+
+      <h2>Zahlung</h2>
+      <p class="co-sub">Alle Transaktionen sind sicher und verschlüsselt.</p>
+      <div class="co-pay">
+        <div class="co-pay-head">
+          <span class="lbl"><span class="dot"></span>Kreditkarte</span>
+          <span class="co-cards"><span class="pp" style="color:#1a1f71">VISA</span><span class="pp" style="color:#eb001b">MC</span><span class="pp" style="color:#016fd0">AMEX</span><span class="pp">DISC</span></span>
+        </div>
+        <div class="co-pay-body"><div id="card-container"><p class="co-loading">Sicheres Kartenformular wird geladen…</p></div></div>
+      </div>
+
+      <div class="co-error" role="alert" hidden></div>
+      <button class="co-btn" id="pay-btn" type="submit" disabled>Jetzt bezahlen</button>
+      <p class="co-secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Zahlungen werden sicher von Square verarbeitet. Wir sehen oder speichern deine Kartennummer nie.</p>
+    </form>
+  </main>
+
+  <aside class="co-side" aria-label="Bestellübersicht">
+    <div class="co-lines"></div>
+    <div class="co-totals">
+      <div><span>Zwischensumme</span><span class="co-sub-v"></span></div>
+      <div><span class="co-ship-lbl">Versand</span><span class="co-ship-v"></span></div>
+      <div class="co-grand"><span>Gesamt</span><span><b class="co-total"></b></span></div>
+      <p class="co-tax">inkl. MwSt. · kostenloser Versand</p>
+    </div>
+  </aside>
+</div>
+
+<div class="co-empty" hidden><p>Dein Warenkorb ist leer.</p><a class="co-btn" href="index.html" style="max-width:260px;margin:16px auto 0">Weiter einkaufen</a></div>
+<div class="co-overlay" hidden><div><span class="spin"></span><p>Zahlung wird verarbeitet…</p></div></div>
+<footer class="co-foot">
+  <a href="#">Versand</a><a href="#">Rückgabe</a><a href="#">Datenschutz</a><a href="#">AGB</a><a href="mailto:support@hundehype.store">Kontakt</a>
+</footer>
+</body></html>
