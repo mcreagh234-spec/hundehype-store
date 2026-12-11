@@ -7,7 +7,7 @@
   },
   "product": {
     "title": "HundeHype™ Hunde-Tassen-Set",
-    "image": "images/logo.png"
+    "image": "images/product-1.jpg"
   },
   "bundles": {
     "1": { "qty": 1, "label": "1 Tassen-Set", "price_cents": 4299, "compare_cents": 8598 },

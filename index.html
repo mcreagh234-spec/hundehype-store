@@ -39,14 +39,14 @@ img{max-width:100%;display:block}
 
 /* gallery */
 .gal{margin-top:16px}
-.gal-main{aspect-ratio:1/1;border:2px dashed var(--line);border-radius:18px;background:var(--green-tint2);display:grid;place-items:center;text-align:center;color:var(--muted)}
-.gal-main .ph{font-size:3rem}
-.gal-main p{font-weight:600;margin-top:8px;font-size:.9rem}
+.gal-main{aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:var(--green-tint2)}
+.gal-main img{width:100%;height:100%;object-fit:cover}
 .gal-dots{display:flex;justify-content:center;gap:7px;margin:12px 0}
 .gal-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
 .gal-dots i.on{background:var(--green);width:22px;border-radius:4px}
 .gal-thumbs{display:flex;gap:9px;overflow-x:auto;padding-bottom:4px}
-.gal-thumbs .t{flex:0 0 68px;height:68px;border:2px solid var(--line);border-radius:12px;background:var(--green-tint2);display:grid;place-items:center;color:var(--muted);font-size:1.3rem;cursor:pointer}
+.gal-thumbs .t{flex:0 0 68px;height:68px;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--green-tint2);cursor:pointer}
+.gal-thumbs .t img{width:100%;height:100%;object-fit:cover}
 .gal-thumbs .t.on{border-color:var(--green)}
 
 /* rating */
@@ -129,8 +129,8 @@ h1{font-size:2.5rem;line-height:1.05;font-weight:900;margin:10px 0 16px}
 
 /* meet section */
 .meet{margin:40px 0}
-.meet-img{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:18px;background:var(--green-tint2);display:grid;place-items:center;color:var(--muted);text-align:center;margin-bottom:22px}
-.meet-img .ph{font-size:3rem}
+.meet-img{border-radius:18px;overflow:hidden;background:var(--green-tint2);margin-bottom:22px}
+.meet-img img{width:100%;display:block}
 .meet h2{font-size:2rem;font-weight:900;margin:0 0 14px}
 .meet p{font-size:1.15rem;color:#2c3a31}
 
@@ -172,10 +172,11 @@ h1{font-size:2.5rem;line-height:1.05;font-weight:900;margin:10px 0 16px}
 <main class="wrap">
   <!-- gallery -->
   <div class="gal">
-    <div class="gal-main"><div><div class="ph">🐾</div><p>Produktbild folgt</p></div></div>
-    <div class="gal-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="gal-main"><img id="galMain" src="images/product-1.jpg" alt="HundeHype Hunde-Tassen-Set"></div>
+    <div class="gal-dots" id="dots"><i class="on"></i><i></i></div>
     <div class="gal-thumbs" id="thumbs">
-      <div class="t on">🐾</div><div class="t">🐾</div><div class="t">🐾</div><div class="t">🐾</div><div class="t">🐾</div>
+      <div class="t on"><img src="images/product-1.jpg" alt=""></div>
+      <div class="t"><img src="images/product-2.jpg" alt=""></div>
     </div>
   </div>
 
@@ -267,7 +268,7 @@ h1{font-size:2.5rem;line-height:1.05;font-weight:900;margin:10px 0 16px}
 
   <!-- meet -->
   <section class="meet">
-    <div class="meet-img"><div><div class="ph">🐾</div><p>Video / Bild folgt</p></div></div>
+    <div class="meet-img"><img src="images/product-2.jpg" alt="HundeHype Hunde-Tassen-Set"></div>
     <h2>Das ist der HundeHype™</h2>
     <p>Ein stapelbares Hunde-Tassen-Set. Stapel die Tassen auf den Ständer und sie werden zu einem stehenden Hund – dann nimm einfach den Kopf ab für deinen Kaffee.</p>
   </section>
@@ -314,6 +315,16 @@ document.getElementById('bandTrack').innerHTML = [...band,...band].map(t=>`<span
 
 // menu
 document.getElementById('menuBtn').onclick = () => document.getElementById('nav').classList.toggle('open');
+
+// gallery
+const galMain = document.getElementById('galMain');
+const galThumbs = [...document.querySelectorAll('#thumbs .t')];
+const galDots = [...document.querySelectorAll('#dots i')];
+galThumbs.forEach((t,i) => t.addEventListener('click', () => {
+  galMain.src = t.querySelector('img').src;
+  galThumbs.forEach(x=>x.classList.remove('on')); t.classList.add('on');
+  galDots.forEach((d,j)=>d.classList.toggle('on', j===i));
+}));
 
 // tier selection + total
 const tiers = [...document.querySelectorAll('.tier')];
